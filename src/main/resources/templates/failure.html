@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Failed</title>
+  <link rel="stylesheet" th:href="@{/css/success.css}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Federo&family=Syne+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script type="text/javascript" th:src="@{/js/googletrans.js}" ></script>
+  <script type="text/javascript"
+          src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+  </script>
+
+</head>
+<body>
+
+<header>
+  <div id="google_translate_element"></div>
+
+  <div class="social-icons">
+    <a href="https://www.google.com/maps/place/Astro+Satyaki/@22.2025568,88.443292,17z/data=!3m1!4b1!4m6!3m5!1s0x3a02410c0000006d:0x285115cf566b792e!8m2!3d22.2025568!4d88.443292!16s%2Fg%2F11c5blhv3x?entry=ttu&g_ep=EgoyMDI0MTIxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="social-link" aria-label="Google-Maps"
+       title="Maps" >
+      <i class="fas fa-map"></i>
+      <span class="sr-only">Maps</span>
+    </a>
+    <a href="https://www.instagram.com/astro_satyaki/" target="_blank" class="social-link" aria-label="Visit my Instagram profile"
+       title="Instagram">
+      <i class="fab fa-instagram"></i>
+      <span class="sr-only">Instagram</span>
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=100063801829416" target="_blank" class="social-link"  aria-label="Visit my Facebook profile"
+       title="Facebook">
+      <i class="fab fa-facebook"></i>
+      <span class="sr-only">Facebook</span>
+    </a>
+    <a href="https://www.youtube.com/@astrosatyaki" target="_blank" class="social-link"  aria-label="Visit my Youtube Chanel"
+       title="Youtube">
+      <i class="fab fa-youtube"></i>
+      <span class="sr-only">Youtube</span>
+    </a>
+  </div>
+</header>
+
+<div class="navbar">
+  <div class="logo">
+    <img th:src="@{css/images/logo.svg}" alt="astrosatyaki-logo">
+  </div>
+  <div class="content">
+    <a th:href="@{/}" aria-label="Go to Home page">Home</a>
+    <a th:href="@{/kundali}" aria-label="Get your Personalised BirthChart/Janam Kundali">BirthChart</a>
+    <a th:href="@{/about}" aria-label="Learn more about me">About</a>
+    <a th:href="@{/horoscope}" aria-label="Read daily,weekly,monthly and yearly horoscopes">Horoscopes</a>
+    <a th:href="@{/service}" aria-label="What Services We Provide">Services</a>
+  </div>
+
+  <div class="hamburger" id="hamburger" onclick="toggle()">
+    <div class="list"></div>
+    <div class="list"></div>
+    <div class="list"></div>
+  </div>
+
+  <div class="close" onclick="toggle()">
+    <i class="fa-solid fa-xmark"></i>
+  </div>
+</div>
+
+<!-- Modal overlay -->
+<div id="modalOverlay" class="modal-overlay"></div>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+  <div class="modal-header">
+    <h3>Checkout</h3>
+    <button id="closeModal" class="close-button"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <form id="popup-Form" action="/submit-form" method="POST">
+    <input type="text" id="name" name="name" placeholder="Full Name*" required>
+    <input type="email" id="email" name="email" placeholder="Email Address*" required>
+    <input type="tel" id="phone" name="phone" placeholder="Phone Number*" required>
+    <input type="date" id="birthday" name="birthday" required>
+
+    <div class="check">
+      <input style="width: 100px;" type="checkbox" id="terms" name="terms" required>
+      <label for="terms">I agree to the <a href="/terms-and-conditions" target="_blank">Terms & Conditions</a></label>
+    </div>
+
+    <div class="check">
+      <input style="width: 100px;" type="checkbox" id="refund" name="refund" required>
+      <label for="refund">I agree to the <a href="/refund-policy" target="_blank">Refund Policy</a></label>
+    </div>
+
+    <button type="submit" class="pay-btn">Pay With RazorPay</button>
+  </form>
+</div>
+
+<section class="section-1">
+  <div class="container">
+    <h1>Payment Failed.</h1>
+    <h2>Order Not Placed</h2>
+    <h2 id="service" th:text="${order.getServices()}"></h2>
+    <span>OrderId:</span><span id="orderId" th:text="${orderId}"></span>
+    <button class="cta-button" onclick="Home()">Home</button>
+    <span>In case of any assistance needed please note the OrderId and send your grievance through whatsapp number @+91 9547882055 with screenshots and explain your problem.</span>
+  </div>
+
+</section>
+<section class="section-4">
+  <div class="section-4-inside">
+    <div class="birthchart-picture">
+      <img class="scroll-animate" th:src="@{/css/images/kundali.svg}" alt="eastindian-birthchart">
+    </div>
+    <div class="about-birthchart-generator">
+      <h1 class="scroll-animate">Try Our Free Birth Chart Generator</h1>
+      <p>Unlock the mysteries of your birth chart! Discover your Rashi, Lagna, and planetary positions instantly. Find out which planet influences your destiny — all for free.</p>
+      <button class="btn-primary" aria-label="Generate your free birth chart now" onclick="kundali()">🔮 Generate Your Chart</button>
+    </div>
+  </div>
+  <div class="services">
+    <div class="service">
+      <div class="zodiac-icon">
+        <img th:src="@{/css/images/ServicesSVG/laptop.svg}" alt="Online Consultation Icon">
+      </div>
+      <h3>Online Consultation</h3>
+      <p>Connect with astrosatyaki from the comfort of your home.</p>
+      <p>@₹309/- Only</p>
+      <button onclick="createOrder(0)" class="cta-button">Book Now</button>
+    </div>
+    <div class="service">
+      <div class="zodiac-icon">
+        <img th:src="@{/css/images/ServicesSVG/tarot.svg}" alt="Tarot Reading Icon">
+      </div>
+      <h3>Tarot Reading</h3>
+      <p>Gain clarity and insight into your life's questions through intuitive Tarot guidance.</p>
+      <p class="price">@₹318/- Only</p>
+      <button onclick="createOrder(1)" class="cta-button">Book Now</button>
+    </div>
+    <div class="service">
+      <div class="zodiac-icon">
+        <img th:src="@{/css/images/ServicesSVG/report.png}" alt="Tarot Reading Icon">
+      </div>
+      <h3>Palm Reading</h3>
+      <p>Discover what the lines of your palm reveal about your personality, destiny, and future events through ancient palmistry.</p>
+
+      <p class="price">@₹507/- Only</p>
+      <button onclick="createOrder(2)" class="cta-button">Book Now</button>
+    </div>
+    <div class="service">
+      <div class="zodiac-icon">
+        <img th:src="@{/css/images/ServicesSVG/report.png}" alt="Tarot Reading Icon">
+      </div>
+      <h3>Numerology Consultation</h3>
+      <p>Discover what the numbers say about your destiny and future</p>
+
+      <p class="price">@₹507/- Only</p>
+      <button onclick="createOrder(3)" class="cta-button">Book Now</button>
+    </div>
+    <div class="service">
+      <div class="zodiac-icon">
+        <img th:src="@{/css/images/ServicesSVG/Kundali.png}" alt="Tarot Reading Icon">
+      </div>
+      <h3>Ofline Consultation</h3>
+      <p>Visit us in person for a one-on-one session and experience direct, face-to-face astrological guidance.</p>
+      <p class="price">@₹651/- Only</p>
+      <button onclick="createOrder(4)" class="cta-button">Book Now</button>
+    </div>
+    <div class="service">
+      <div class="zodiac-icon">
+        <img th:src="@{/css/images/ServicesSVG/Kundali.png}" alt="Tarot Reading Icon">
+      </div>
+      <h3>Marriage Matching</h3>
+      <p>Get detailed horoscope compatibility analysis to ensure harmony and alignment in your marital journey.</p>
+
+      <p class="price">@₹705/- Only</p>
+      <button onclick="createOrder(5)" class="cta-button">Book Now</button>
+    </div>
+    <div class="service">
+      <div class="zodiac-icon">
+        <img th:src="@{/css/images/ServicesSVG/report.png}" alt="Tarot Reading Icon">
+      </div>
+      <h3>Janma Patrika</h3>
+      <p>Receive your detailed birth chart based on Vedic astrology analysis  and prediction with fast remedies.</p>
+      <p class="price">@₹1200/- Only</p>
+      <button onclick="createOrder(6)" class="cta-button">Book Now</button>
+    </div>
+    <div class="service">
+      <div class="zodiac-icon">
+        <img th:src="@{/css/images/ServicesSVG/Kundali.png}" alt="Tarot Reading Icon">
+      </div>
+      <h3>Vastu Visit</h3>
+      <p>Get an expert Vastu consultation at your home or workplace to harmonize energy flow and bring prosperity.</p>
+      <p class="price">@₹2100/- Only</p>
+      <button onclick="createOrder(7)" class="cta-button">Book Now</button>
+    </div>
+    <div class="service">
+      <div class="zodiac-icon">
+        <img th:src="@{/css/images/ServicesSVG/report.png}" alt="Tarot Reading Icon">
+      </div>
+      <h3>Special Premium Kusthi</h3>
+      <p>Get a detailed kushthi report with planetary insights, dasha predictions, and powerful remedies.</p>
+      <p class="price">@₹3505/- Only</p>
+      <button onclick="createOrder(8)" class="cta-button">Book Now</button>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="footer">
+  <div class="designed-by">
+    <i class="fa-regular fa-copyright"></i>
+    <p>All Rights Reserved | Made and Designed By MBStudioz</p>
+  </div>
+  <div class="links">
+    <div class="credits">
+      <span>Credit</span>
+      <a href="https://mbstudioz.in/" target="_blank">Visit MBStudioz</a>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/mb.studios__/" target="_blank" class="social-link" aria-label="Visit my Instagram profile"
+           title="Instagram" >
+          <i class="fab fa-instagram"></i>
+          <span class="sr-only">Instagram</span>
+        </a>
+        <a href="https://www.linkedin.com/in/mainak-banerjee-100/" target="_blank" class="social-link" aria-label="Visit my Instagram profile"
+           title="Instagram">
+          <i class="fab fa-linkedin"></i>
+          <span class="sr-only">Instagram</span>
+        </a>
+        <a href="https://www.youtube.com/@mbstudioz-kolkata" target="_blank" class="social-link"  aria-label="Visit my Facebook profile"
+           title="Youtube">
+          <i class="fab fa-youtube"></i>
+          <span class="sr-only">Youtube</span>
+        </a>
+      </div>
+    </div>
+    <div class="credits">
+      <span>Site links</span>
+      <a href="https://astrosatyaki.in/sitemap.xml" target="_blank">Site Map</a>
+      <a href="/terms-and-conditions" target="_blank">Terms & Conditions.</a>
+      <a href="/privacy-policy" target="_blank">Privacy Policy</a>
+      <a href="/refund-policy" target="_blank">Refund Policy</a>
+      <a href="/contact-us" target="_blank">Contact Us</a>
+      <a href="/shipping-policy" target="_blank">Shipping Policy</a>
+    </div>
+  </div>
+</section>
+<script th:src="@{/js/failure.js}"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+.container {
+    position: absolute;
+    top: 100px;
+    z-index: 0; /* behind */
+    width: 300px;
+    height: 300px;
+}
+.container h1{
+    display: none;
+    color: white;
+    position: absolute;
+    font-size: 1.5rem;
+}
+.circle {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    animation: rotate 20s linear infinite; /* Continuous rotation */
+    cursor: pointer;
+}
+
+.circle:hover {
+    animation-play-state: paused; /* Pause rotation on hover */
+}
+.circle:hover .house img{
+    animation-play-state: paused;
+}
+
+.house {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #f0f0f0;
+    border-radius: 50%;
+    transition: transform 0.5s ease-in-out; /* Smooth outward movement */
+    cursor: pointer;
+}
+.house:hover {
+    width:70px;
+    height:70px;
+}
+
+.house img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    /* Always keep images upright */
+    animation: counter-rotate 20s linear infinite  ;
+}
+
+@keyframes counter-rotate {
+    0%{
+        transform: rotate(360deg);
+    }
+    100%{
+        transform: rotate(0deg);
+    }
+
+}
+
+
+/* Position houses in a circular layout */
+.house:nth-child(1) { transform: rotate(0deg) translate(150px) rotate(0deg); --angle: 0deg; }
+.house:nth-child(2) { transform: rotate(30deg) translate(150px) rotate(-30deg); --angle: 30deg; }
+.house:nth-child(3) { transform: rotate(60deg) translate(150px) rotate(-60deg); --angle: 60deg; }
+.house:nth-child(4) { transform: rotate(90deg) translate(150px) rotate(-90deg); --angle: 90deg; }
+.house:nth-child(5) { transform: rotate(120deg) translate(150px) rotate(-120deg); --angle: 120deg; }
+.house:nth-child(6) { transform: rotate(150deg) translate(150px) rotate(-150deg); --angle: 150deg; }
+.house:nth-child(7) { transform: rotate(180deg) translate(150px) rotate(-180deg); --angle: 180deg; }
+.house:nth-child(8) { transform: rotate(210deg) translate(150px) rotate(-210deg); --angle: 210deg; }
+.house:nth-child(9) { transform: rotate(240deg) translate(150px) rotate(-240deg); --angle: 240deg; }
+.house:nth-child(10) { transform: rotate(270deg) translate(150px) rotate(-270deg); --angle: 270deg; }
+.house:nth-child(11) { transform: rotate(300deg) translate(150px) rotate(-300deg); --angle: 300deg; }
+.house:nth-child(12) { transform: rotate(330deg) translate(150px) rotate(-330deg); --angle: 330deg; }
+
+/* Hover effect to move houses outward */
+.circle:hover .house {
+    transform: rotate(var(--angle)) translate(180px) rotate(calc(-1 * var(--angle)));
+}
+
+/* Keyframes for rotation */
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media screen and (max-width: 618px){
+    /* Position houses in a circular layout */
+    .house:nth-child(1) { transform: rotate(0deg) translate(100px) rotate(0deg); --angle: 0deg; }
+    .house:nth-child(2) { transform: rotate(30deg) translate(100px) rotate(-30deg); --angle: 30deg; }
+    .house:nth-child(3) { transform: rotate(60deg) translate(100px) rotate(-60deg); --angle: 60deg; }
+    .house:nth-child(4) { transform: rotate(90deg) translate(100px) rotate(-90deg); --angle: 90deg; }
+    .house:nth-child(5) { transform: rotate(120deg) translate(100px) rotate(-120deg); --angle: 120deg; }
+    .house:nth-child(6) { transform: rotate(150deg) translate(100px) rotate(-150deg); --angle: 150deg; }
+    .house:nth-child(7) { transform: rotate(180deg) translate(100px) rotate(-180deg); --angle: 180deg; }
+    .house:nth-child(8) { transform: rotate(210deg) translate(100px) rotate(-210deg); --angle: 210deg; }
+    .house:nth-child(9) { transform: rotate(240deg) translate(100px) rotate(-240deg); --angle: 240deg; }
+    .house:nth-child(10) { transform: rotate(270deg) translate(100px) rotate(-270deg); --angle: 270deg; }
+    .house:nth-child(11) { transform: rotate(300deg) translate(100px) rotate(-300deg); --angle: 300deg; }
+    .house:nth-child(12) { transform: rotate(330deg) translate(100px) rotate(-330deg); --angle: 330deg; }
+
+    .house {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        background: #f0f0f0;
+        border-radius: 50%;
+        transition: transform 0.5s ease-in-out; /* Smooth outward movement */
+    }
+    .circle{
+        align-self: center;
+        width:200px;
+        height: 200px;
+    }
+
+    .circle:hover .house {
+        transform: rotate(var(--angle)) translate(120px) rotate(calc(-1 * var(--angle)));
+    }
+    .container h1{
+        font-size: 1rem;
+    }
+
+}

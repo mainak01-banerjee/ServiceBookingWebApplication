@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link  rel="stylesheet" th:href="@{/css/dashboard.css}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script>
+    function toggle() {
+      const header=document.getElementById("header");
+      const menu = document.getElementById("content");
+      const closeBtn = document.querySelector(".close");
+      const hamburger = document.getElementById("hamburger");
+      const footer=document.getElementById("footer");
+
+
+      footer.classList.toggle('active');
+      header.classList.toggle('active');
+      menu.classList.toggle('active');
+      closeBtn.classList.toggle('active');
+      hamburger.classList.toggle('hide');
+    }
+  </script>
+</head>
+<body>
+
+
+<header id="header" class="header">
+  <nav class="navbar">
+
+    <!-- Close Icon -->
+    <div class="close" onclick="toggle()">
+      <i class="fa-solid fa-xmark"></i>
+    </div>
+
+
+    <div class="content" id="content">
+
+      <div class="name">
+        <svg width="200px" height="70" viewBox="0 0 369.6551724137931 60.29796990596965" class="looka-1j8o68f"><defs id="SvgjsDefs2365"><linearGradient id="SvgjsLinearGradient2370"><stop id="SvgjsStop2371" stop-color="#7f00ff" offset="0"></stop><stop id="SvgjsStop2372" stop-color="#e100ff" offset="1"></stop></linearGradient><linearGradient id="SvgjsLinearGradient2373"><stop id="SvgjsStop2374" stop-color="#00ddff" offset="0"></stop><stop id="SvgjsStop2375" stop-color="#ff00d4" offset="1"></stop></linearGradient></defs><g id="SvgjsG2366" featurekey="JKiIdh-0" transform="matrix(1.0412358843869736,0,0,1.0412358843869736,0,0)" fill="url(#SvgjsLinearGradient2370)"><g xmlns="http://www.w3.org/2000/svg"><path d="M27.977,9.999V0c-2.76,0.094-5.499,0.574-8.123,1.442L19.88,1.52h3.097c0.42,0,0.795,0.263,0.939,0.656   c0.145,0.395,0.027,0.837-0.294,1.107l-2.584,2.183l0.985,3.188c0.128,0.415-0.027,0.866-0.383,1.115   c-0.172,0.12-0.373,0.18-0.572,0.18c-0.214,0-0.428-0.068-0.607-0.205l-2.483-1.896l-2.483,1.896   c-0.346,0.264-0.822,0.274-1.179,0.025c-0.356-0.249-0.512-0.7-0.383-1.115l0.985-3.188l-1.301-1.099   c-1.59,0.995-3.071,2.124-4.423,3.383l7.096,7.096C19.424,12.023,23.493,10.235,27.977,9.999z"></path><path d="M3.023,19.424l-0.257,0.831l0.604-0.462c0.179-0.137,0.393-0.205,0.607-0.205s0.428,0.068,0.607,0.205l0.604,0.462   l-0.257-0.831c-0.118-0.383,0.004-0.8,0.311-1.059l1.001-0.846H5.158c-0.431,0-0.814-0.276-0.95-0.687l-0.23-0.698l-0.23,0.698   c-0.136,0.41-0.519,0.687-0.95,0.687H1.712l1.001,0.846C3.019,18.625,3.141,19.042,3.023,19.424z"></path><path d="M14.875,16.261L7.781,9.167c-1.033,1.106-1.979,2.289-2.828,3.547L5.88,15.52h3.097c0.42,0,0.795,0.263,0.939,0.656   c0.145,0.395,0.027,0.837-0.294,1.107l-2.584,2.183l0.985,3.188c0.128,0.415-0.027,0.866-0.383,1.115   c-0.172,0.12-0.373,0.18-0.572,0.18c-0.214,0-0.428-0.068-0.607-0.205l-2.483-1.896l-2.483,1.896   c-0.311,0.237-0.723,0.257-1.063,0.081C0.19,25.181,0.047,26.558,0,27.949h10.028C10.263,23.465,12.052,19.396,14.875,16.261z"></path><path d="M5.188,42.255l-0.257-0.831c-0.118-0.383,0.004-0.8,0.311-1.059l1.001-0.846H5.158c-0.431,0-0.814-0.276-0.95-0.687   l-0.23-0.698l-0.23,0.698c-0.136,0.41-0.519,0.687-0.95,0.687H1.712l1.001,0.846c0.307,0.259,0.429,0.676,0.311,1.059l-0.257,0.831   l0.604-0.462c0.179-0.137,0.393-0.205,0.607-0.205s0.428,0.068,0.607,0.205L5.188,42.255z"></path><path d="M18.208,52.834l-0.23-0.698l-0.23,0.698c-0.136,0.41-0.519,0.687-0.95,0.687h-1.085l1.001,0.846   c0.307,0.259,0.429,0.676,0.311,1.059l-0.257,0.831l0.604-0.462c0.179-0.137,0.393-0.205,0.607-0.205s0.428,0.068,0.607,0.205   l0.604,0.462l-0.257-0.831c-0.118-0.383,0.004-0.8,0.311-1.059l1.001-0.846h-1.085C18.726,53.52,18.344,53.244,18.208,52.834z"></path><path d="M51.712,17.52l1.001,0.846c0.307,0.259,0.429,0.676,0.311,1.059l-0.257,0.831l0.604-0.462   c0.179-0.137,0.393-0.205,0.607-0.205s0.428,0.068,0.607,0.205l0.604,0.462l-0.257-0.831c-0.118-0.383,0.004-0.8,0.311-1.059   l1.001-0.846h-1.085c-0.431,0-0.814-0.276-0.95-0.687l-0.23-0.698l-0.23,0.698c-0.136,0.41-0.519,0.687-0.95,0.687H51.712z"></path><path d="M47.927,27.949h10.028c-0.047-1.391-0.189-2.767-0.431-4.123c-0.144,0.075-0.298,0.123-0.456,0.123   c-0.214,0-0.428-0.068-0.607-0.205l-2.483-1.896l-2.483,1.896c-0.346,0.264-0.822,0.273-1.179,0.025   c-0.356-0.249-0.512-0.7-0.383-1.115l0.985-3.188l-2.584-2.183c-0.321-0.271-0.438-0.713-0.294-1.107   c0.144-0.394,0.519-0.656,0.939-0.656h3.097l0.927-2.806c-0.849-1.258-1.796-2.441-2.828-3.547l-7.094,7.094   C45.903,19.396,47.692,23.465,47.927,27.949z"></path><path d="M9.19,50.15c0.88,0.822,1.817,1.582,2.796,2.289c0.007-0.088,0.021-0.177,0.052-0.263c0.144-0.394,0.519-0.656,0.939-0.656   h3.097l0.953-2.885c0.136-0.41,0.519-0.687,0.95-0.687s0.814,0.276,0.95,0.687l0.953,2.885h3.097c0.42,0,0.795,0.263,0.939,0.656   c0.145,0.395,0.027,0.837-0.294,1.107l-2.584,2.183l0.462,1.495c2.11,0.561,4.287,0.875,6.477,0.949V47.898   c-4.484-0.235-8.553-2.024-11.688-4.848L9.19,50.15z"></path><path d="M17.023,5.424l-0.257,0.831l0.604-0.462c0.179-0.137,0.393-0.205,0.607-0.205s0.428,0.068,0.607,0.205l0.604,0.462   l-0.257-0.831c-0.118-0.383,0.004-0.8,0.311-1.059l1.001-0.846h-1.085c-0.431,0-0.814-0.276-0.95-0.687l-0.23-0.698l-0.23,0.698   c-0.136,0.41-0.519,0.687-0.95,0.687h-1.085l1.001,0.846C17.019,4.625,17.141,5.042,17.023,5.424z"></path><path d="M38.713,4.366c0.307,0.259,0.429,0.676,0.311,1.059l-0.257,0.831l0.604-0.462c0.179-0.137,0.393-0.205,0.607-0.205   s0.428,0.068,0.607,0.205l0.604,0.462l-0.257-0.831c-0.118-0.383,0.004-0.8,0.311-1.059l1.001-0.846h-1.085   c-0.431,0-0.814-0.276-0.95-0.687l-0.23-0.698l-0.23,0.698c-0.136,0.41-0.519,0.687-0.95,0.687h-1.085L38.713,4.366z"></path><path d="M48.761,7.751c-1.352-1.26-2.833-2.388-4.423-3.383l-1.301,1.099l0.985,3.188c0.128,0.415-0.027,0.866-0.383,1.115   c-0.172,0.12-0.373,0.18-0.572,0.18c-0.214,0-0.428-0.068-0.607-0.205l-2.483-1.896l-2.483,1.896   c-0.346,0.264-0.822,0.274-1.179,0.025c-0.356-0.249-0.512-0.7-0.383-1.115l0.985-3.188l-2.584-2.183   c-0.321-0.271-0.438-0.713-0.294-1.107c0.144-0.394,0.519-0.656,0.939-0.656h3.097L38.1,1.442C35.477,0.574,32.737,0.094,29.977,0   v9.999c4.484,0.235,8.553,2.024,11.688,4.848L48.761,7.751z"></path><path d="M10.028,29.949H0.018c0.088,2.583,0.511,5.121,1.268,7.571h0.789l0.953-2.885c0.136-0.41,0.519-0.687,0.95-0.687   s0.814,0.276,0.95,0.687L5.88,37.52h3.097c0.42,0,0.795,0.263,0.939,0.656c0.145,0.395,0.027,0.837-0.294,1.107l-2.584,2.183   l0.985,3.188c0.128,0.415-0.027,0.866-0.383,1.115c-0.172,0.12-0.373,0.18-0.572,0.18c-0.214,0-0.428-0.068-0.607-0.205l-2.227-1.7   c1.031,1.69,2.214,3.26,3.545,4.689l7.095-7.095C12.052,38.501,10.263,34.433,10.028,29.949z"></path><path d="M35.977,28.949c0-3.128-2.063-5.783-4.9-6.677c0.563,0.84,0.9,1.84,0.9,2.919c0,1.401-0.545,2.718-1.536,3.708   l-1.514,1.515c-0.613,0.612-0.95,1.426-0.95,2.293c0,1.442,0.983,2.717,2.355,3.108C33.546,35.181,35.977,32.345,35.977,28.949z    M29.977,31.949c0-0.552,0.448-1,1-1s1,0.448,1,1c0,0.552-0.448,1-1,1S29.977,32.501,29.977,31.949z"></path><path d="M40.208,52.834l-0.23-0.698l-0.23,0.698c-0.136,0.41-0.519,0.687-0.95,0.687h-1.085l1.001,0.846   c0.307,0.259,0.429,0.676,0.311,1.059l-0.257,0.831l0.604-0.462c0.179-0.137,0.393-0.205,0.607-0.205s0.428,0.068,0.607,0.205   l0.604,0.462l-0.257-0.831c-0.118-0.383,0.004-0.8,0.311-1.059l1.001-0.846h-1.085C40.726,53.52,40.344,53.244,40.208,52.834z"></path><path d="M41.563,28.949l-2.693-2.693l0.895-3.579l-3.612-0.903l-0.903-3.611l-3.459,0.864l-1.813-1.209v2.191   c4.493,0.499,8,4.316,8,8.941s-3.507,8.442-8,8.941v2.191l1.813-1.209l3.459,0.864l0.903-3.611l3.612-0.903l-0.895-3.579   L41.563,28.949z"></path><path d="M29.977,47.898V57.91c2.19-0.074,4.368-0.388,6.477-0.949l0.462-1.495l-2.584-2.183c-0.321-0.271-0.438-0.713-0.294-1.107   c0.144-0.394,0.519-0.656,0.939-0.656h3.097l0.953-2.885c0.136-0.41,0.519-0.687,0.95-0.687s0.814,0.276,0.95,0.687l0.953,2.885   h3.097c0.42,0,0.795,0.263,0.939,0.656c0.032,0.086,0.045,0.175,0.052,0.263c0.979-0.708,1.916-1.467,2.796-2.289l-7.1-7.1   C38.53,45.874,34.461,47.663,29.977,47.898z"></path><path d="M54.208,38.834l-0.23-0.698l-0.23,0.698c-0.136,0.41-0.519,0.687-0.95,0.687h-1.085l1.001,0.846   c0.307,0.259,0.429,0.676,0.311,1.059l-0.257,0.831l0.604-0.462c0.179-0.137,0.393-0.205,0.607-0.205s0.428,0.068,0.607,0.205   l0.604,0.462l-0.257-0.831c-0.118-0.383,0.004-0.8,0.311-1.059l1.001-0.846h-1.085C54.726,39.52,54.344,39.244,54.208,38.834z"></path><path d="M43.08,41.637l7.095,7.095c1.332-1.428,2.514-2.999,3.545-4.689l-2.227,1.7c-0.346,0.264-0.822,0.273-1.179,0.025   c-0.356-0.249-0.512-0.7-0.383-1.115l0.985-3.188l-2.584-2.183c-0.321-0.271-0.438-0.713-0.294-1.107   c0.144-0.394,0.519-0.656,0.939-0.656h3.097l0.953-2.885c0.136-0.41,0.519-0.687,0.95-0.687s0.814,0.276,0.95,0.687l0.953,2.885   h0.789c0.758-2.45,1.181-4.988,1.268-7.571H47.927C47.692,34.433,45.903,38.501,43.08,41.637z"></path><path d="M45.977,28.949c0-9.374-7.626-17-17-17s-17,7.626-17,17s7.626,17,17,17S45.977,38.323,45.977,28.949z M24.96,16.585   c0.103-0.033,0.207-0.049,0.309-0.049c0.422,0,0.814,0.269,0.951,0.691c0.171,0.525-0.117,1.089-0.642,1.26   c-0.103,0.033-0.207,0.049-0.309,0.049c-0.422,0-0.814-0.269-0.951-0.691C24.148,17.32,24.435,16.756,24.96,16.585z M18.46,21.308   c0.196-0.269,0.501-0.412,0.81-0.412c0.204,0,0.409,0.062,0.587,0.191c0.447,0.325,0.546,0.95,0.221,1.397   c-0.196,0.269-0.501,0.412-0.81,0.412c-0.204,0-0.409-0.062-0.587-0.191C18.235,22.38,18.136,21.754,18.46,21.308z M16.977,29.949   c-0.552,0-1-0.448-1-1c0-0.552,0.448-1,1-1s1,0.448,1,1C17.977,29.501,17.53,29.949,16.977,29.949z M19.857,36.811   c-0.177,0.129-0.383,0.191-0.587,0.191c-0.309,0-0.614-0.143-0.81-0.412c-0.325-0.447-0.226-1.072,0.221-1.397   c0.177-0.129,0.383-0.191,0.587-0.191c0.309,0,0.614,0.143,0.81,0.412C20.403,35.861,20.304,36.487,19.857,36.811z M26.22,40.67   c-0.137,0.423-0.529,0.691-0.951,0.691c-0.102,0-0.207-0.016-0.309-0.049c-0.525-0.171-0.813-0.735-0.642-1.26   c0.137-0.423,0.529-0.691,0.951-0.691c0.102,0,0.206,0.016,0.309,0.049C26.104,39.581,26.391,40.145,26.22,40.67z M36.705,42.162   l-4.541-1.136l-4.187,2.791V37.89c-4.493-0.499-8-4.316-8-8.941s3.507-8.442,8-8.941v-5.927l4.187,2.791l4.541-1.136l1.097,4.389   l4.388,1.097l-1.105,4.421l3.307,3.307l-3.307,3.307l1.105,4.421l-4.388,1.097L36.705,42.162z"></path><path d="M29.977,25.191c0-1.442-0.983-2.717-2.355-3.108c-3.213,0.633-5.645,3.47-5.645,6.866c0,3.128,2.063,5.783,4.9,6.677   c-0.563-0.84-0.9-1.84-0.9-2.919c0-1.401,0.545-2.718,1.536-3.708l1.514-1.515C29.641,26.872,29.977,26.058,29.977,25.191z    M26.977,26.949c-0.552,0-1-0.448-1-1c0-0.552,0.448-1,1-1s1,0.448,1,1C27.977,26.501,27.53,26.949,26.977,26.949z"></path></g></g><g id="SvgjsG2367" featurekey="A7DQL5-0" transform="matrix(2.28723289489742,0,0,2.28723289489742,80,2.3021330491410037)" fill="url(#SvgjsLinearGradient2373)"><path d="M5.34 6.140000000000001 c0 0.08 0.23666 0.84334 0.71 2.29 s0.99 3.03 1.55 4.75 s1.3133 3.9934 2.26 6.82 l0.86 0 l-5.3 -15.76 l-0.16 0 l-5.26 15.76 l0.82 0 z M4.98 15.52 l-0.72 0 l1.2 4.48 l0.72 0 z M15.4 11.02 l1.78 1.66 c0.56 0.52 1 1.0767 1.32 1.67 s0.48 1.19 0.48 1.79 l0 0.26 c0.01334 0.42666 -0.04 0.80666 -0.16 1.14 l0.74 0 c0.10666 -0.36 0.15332 -0.73334 0.13998 -1.12 l0 -0.28 c0 -0.72 -0.18334 -1.4067 -0.55 -2.06 s-0.87666 -1.2933 -1.53 -1.92 l-1.72 -1.62 c-0.54666 -0.52 -0.99666 -1.0067 -1.35 -1.46 s-0.53 -1.02 -0.53 -1.7 l0 -0.12 c0 -0.70666 0.19666 -1.2767 0.59 -1.71 s0.94334 -0.65 1.65 -0.65 c0.50666 0 0.92 0.07666 1.24 0.23 s0.64666 0.38334 0.98 0.69 l0.46 -0.52 c-0.37334 -0.34666 -0.75668 -0.60666 -1.15 -0.78 s-0.90334 -0.26 -1.53 -0.26 c-0.81334 0 -1.5033 0.26334 -2.07 0.79 s-0.85 1.2567 -0.85 2.19 l0 0.16 c0 0.76 0.19 1.41 0.57 1.95 s0.87666 1.0967 1.49 1.67 z M19.28 18.3 l-0.82002 0 c-0.46666 0.68 -1.2133 1.0267 -2.24 1.04 c-0.34666 0 -0.66 -0.04 -0.94 -0.12 l0 0.7 c0.28 0.05334 0.59334 0.08 0.94 0.08 c0.72 0 1.34 -0.14666 1.86 -0.44 s0.92 -0.71334 1.2 -1.26 z M28.16 4.5 l-0.000019531 -0.26 l-5.86 0 l0 0.64 l3.38 0 l0 15.12 l0.7 0 l0 -15.12 l1.8 0 c-0.02666 -0.21334 -0.03332 -0.34 -0.01998 -0.38 z M28.68 4.24 l0 0.64 l1.1 0 l0 -0.64 l-1.1 0 z M36.78 15.219999999999999 c0.85334 -0.48 1.5067 -1.1567 1.96 -2.03 s0.68 -1.8633 0.68 -2.97 l0 -0.28 c0 -1.64 -0.49 -3 -1.47 -4.08 s-2.3766 -1.62 -4.19 -1.62 l-1.38 0 l0 6.34 c0.22666 0.01334 0.45332 0.02 0.67998 0.02 l0 -5.72 l0.66 0 c1.64 0 2.88 0.47666 3.72 1.43 s1.26 2.1766 1.26 3.67 l0 0.22 c0 1.48 -0.42 2.6934 -1.26 3.64 s-2.08 1.42 -3.72 1.42 l-0.66 0 l0 0 l-0.68 0 l0 0.64 c0.4 0.01334 0.66666 0.02 0.8 0.02 l0.58 0 c0.92 0 1.7267 -0.14 2.42 -0.42 l2.48 4.5 l0.8 0 z M49.06 20 c2.2134 0 4.1 -0.78 5.66 -2.34 c0.77334 -0.76 1.3567 -1.58 1.75 -2.46 s0.59 -1.88 0.59 -3 c0 -2.2266 -0.78 -4.1066 -2.34 -5.64 c-1.56 -1.52 -3.4866 -2.2866 -5.78 -2.3 c-1.4133 0.01334 -2.74 0.36668 -3.98 1.06 c-1.2133 0.70666 -2.18 1.6867 -2.9 2.94 l0.58 0.32 c0.65334 -1.16 1.54 -2.06 2.66 -2.7 c1.1067 -0.64 2.32 -0.96666 3.64 -0.98 c2.1334 0.01334 3.9066 0.72668 5.32 2.14 c1.4133 1.3867 2.1266 3.1066 2.14 5.16 c0 1.0267 -0.18 1.9433 -0.54 2.75 s-0.88666 1.5633 -1.58 2.27 c-1.4267 1.4267 -3.1666 2.14 -5.22 2.14 c-1.28 0 -2.44 -0.27334 -3.48 -0.82 l-0.3 0.58 c1.1333 0.58666 2.3934 0.88 3.78 0.88 z M61.74 11.02 l1.78 1.66 c0.56 0.52 1 1.0767 1.32 1.67 s0.48 1.19 0.48 1.79 l0 0.26 c0.01334 0.42666 -0.04 0.80666 -0.16 1.14 l0.74 0 c0.10666 -0.36 0.15332 -0.73334 0.13998 -1.12 l0 -0.28 c0 -0.72 -0.18334 -1.4067 -0.55 -2.06 s-0.87666 -1.2933 -1.53 -1.92 l-1.72 -1.62 c-0.54666 -0.52 -0.99666 -1.0067 -1.35 -1.46 s-0.53 -1.02 -0.53 -1.7 l0 -0.12 c0 -0.70666 0.19666 -1.2767 0.59 -1.71 s0.94334 -0.65 1.65 -0.65 c0.50666 0 0.92 0.07666 1.24 0.23 s0.64666 0.38334 0.98 0.69 l0.46 -0.52 c-0.37334 -0.34666 -0.75668 -0.60666 -1.15 -0.78 s-0.90334 -0.26 -1.53 -0.26 c-0.81334 0 -1.5033 0.26334 -2.07 0.79 s-0.85 1.2567 -0.85 2.19 l0 0.16 c0 0.76 0.19 1.41 0.57 1.95 s0.87666 1.0967 1.49 1.67 z M65.62 18.3 l-0.82002 0 c-0.46666 0.68 -1.2133 1.0267 -2.24 1.04 c-0.34666 0 -0.66 -0.04 -0.94 -0.12 l0 0.7 c0.28 0.05334 0.59334 0.08 0.94 0.08 c0.72 0 1.34 -0.14666 1.86 -0.44 s0.92 -0.71334 1.2 -1.26 z M73.98 6.140000000000001 c0 0.08 0.23666 0.84334 0.71 2.29 s0.99 3.03 1.55 4.75 s1.3133 3.9934 2.26 6.82 l0.86 0 l-5.3 -15.76 l-0.16 0 l-5.26 15.76 l0.82 0 z M73.62 15.52 l-0.72 0 l1.2 4.48 l0.72 0 z M87.82000000000001 4.5 l-0.000019531 -0.26 l-5.86 0 l0 0.64 l3.38 0 l0 15.12 l0.7 0 l0 -15.12 l1.8 0 c-0.02666 -0.21334 -0.03332 -0.34 -0.01998 -0.38 z M88.34 4.24 l0 0.64 l1.1 0 l0 -0.64 l-1.1 0 z M100.30000000000001 4.24 l-0.86 0 l-3.78 10.2 l0 5.56 l0.84 0 l0 -5.56 z M93.46000000000001 5.699999999999999 l-0.54 -1.46 l-0.88 0 l0.56 1.46 l0.86 0 z M108.24000000000001 6.140000000000001 c0 0.08 0.23666 0.84334 0.71 2.29 s0.99 3.03 1.55 4.75 s1.3133 3.9934 2.26 6.82 l0.86 0 l-5.3 -15.76 l-0.16 0 l-5.26 15.76 l0.82 0 z M107.88000000000001 15.52 l-0.72 0 l1.2 4.48 l0.72 0 z M118.78 13.36 l3.96 6.64 l0.78 0 l-4.34 -7.28 z M118.86 12.14 l4.48 -7.84 l-0.8 0 l-5.64 9.94 l0 -9.98 l-0.68 0 l0 11.24 l0.68 0 l0 -0.02 l1.54 -2.68 z M126.12 4.24 l0 15.76 l0.52 0 l0 -15.76 l-0.52 0 z"></path></g></svg>
+      </div>
+
+      <div id="reading-panel-button" class="panel-button">
+        <button onclick="togglePanel('reading-panel-button')">Readings-panel</button>
+      </div>
+
+      <div id="client-panel-button" class="panel-button">
+        <button onclick="togglePanel('client-panel-button')">Client-panel</button>
+      </div>
+      <div id="genrate-readings-panel-button" class="AI-panel-button">
+        <button onclick="generateReadings()" >AI-Button</button>
+        <div id="loadingSpinner" style="display: none;">
+          <div class="spinner"></div>
+        </div>
+      </div>
+      <div id="logout-button" class="panel-button">
+        <a th:href="@{/login}" class="nav-link">LogOut</a>
+
+      </div>
+
+
+
+
+      <div id="skill-page-button" class="panel-button">
+        <a th:href="@{/horoscope}" class="nav-link">Horoscope</a>
+      </div>
+
+
+    </div>
+
+    <!-- Navigation Content -->
+
+
+
+    <!-- Hamburger Icon -->
+    <div class="hamburger" id="hamburger" onclick="toggle()">
+      <span class="list"></span>
+      <span class="list"></span>
+      <span class="list"></span>
+    </div>
+
+
+
+
+    <footer class="footer" id="footer">
+      <div th:text="${username}" id="username" class="username"></div>
+      <div th:text="${password}" id="password" class="username"></div>
+      <i class="fa-regular fa-copyright"></i>
+      <p>All Rights Reserved | Made and Designed By Mainak</p>
+    </footer>
+
+  </nav>
+</header>
+
+<div id="spinner-message" class="spinner-message">
+  <p >This may take up to 10 minutes!Please Wait do not close or refresh the page</p>
+      <div class="spinner"></div>
+</div>
+
+
+
+<div class="client-panel" id="client-panel">
+  <header class="client-header" id="client-header">
+    <nav class="client-panel-navbar" id="client-panel-navbar">
+      <div class="client-content" id="client-content">
+        <div id="addclientForm-button" class="readingForm-button" title="Add Client">
+          <a onclick=toggleForm('addclientForm')><i class="fas fa-user-plus" ></i></a>
+        </div>
+
+        <div id="display-client-button" class="readingForm-button" title="Display Users">
+          <a onclick=toggleForm('clients')><i class="fas fa-users"></i></a>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <div class="client-search-bar" id="client-search-bar">
+    <label for="search-input"></label>
+    <input id="search-input" class="search-input" type="text" oninput="searchClients()" placeholder="Search Clients..">
+  </div>
+
+  <div class="client-display-panel">
+
+    <div class="client-display" id="client-display">
+
+      <form class="add-paymentForm" id="add-PaymentForm" onsubmit="addPayment(event)">
+        <label for="clientname"></label>
+        <input id="clientname" name="name" type="text" readonly>
+        <label for="clientphone"></label>
+        <input id="clientphone" name="phone" type="text" readonly>
+
+        <label for="paymenttransactionId">TransactionId: </label>
+        <input id="paymenttransactionId" name="transactionId"  placeholder="transactionId/UpiId.." type="text" required>
+
+        <label for="paymentpaymentType">Payment Type</label>
+        <input id="paymentpaymentType" name="paymentType" type="text" placeholder="Payment Type.." required>
+
+        <label for="paymentamount">Amount: </label>
+        <input id="paymentamount" name="amount" type="text" placeholder="Rupees" required>
+
+        <label for="paymentpaymentDate" style="display: block">Payment Date: </label>
+        <input id="paymentpaymentDate" name="paymentDate" type="date" placeholder="Date" required>
+
+        <label for="paymentreasonOfPayment">Reason of Payment</label>
+        <input id="paymentreasonOfPayment" name="reasonOfPayment" type="text" placeholder="Reason Of Payment.." >
+
+        <button type="submit" id="add-payment-button">Add</button>
+        <button type="button" class="delete-Client-button" onclick="toggleClients()"><i class="fas fa-arrow-left"></i></button>
+      </form>
+
+      <div class="clients" id="clients">
+
+        <div th:if="${clients.isEmpty()}">
+          <span>No client found!!</span>
+        </div>
+        <div id="no-matches-message" style="display: none;">
+          <span>No clients match your search.</span>
+        </div>
+
+        <div th:each="client:${clients}" class="client" th:id="'client-'+${client.id}"
+             th:data-id="${client.id}"
+             th:data-name="${client.name}" th:data-phone="${client.phone}"
+             th:data-email="${client.email}" th:data-birthday="${client.birthday}">
+          <div class="about-client">
+            <span class="data-id" th:text="${client.id}"></span>
+            <span class="data-name" th:id="'name-'+${client.id}" th:text="'Name: '+${client.name}"></span>
+            <span class="data-phone" th:id="'phone-'+${client.id}"th:text="'Phone: '+${client.phone}"></span>
+            <span  class="data-email" th:text="'email: '+${client.email}"></span>
+            <span class="data-birthday" th:text="'BirthDay: '+${client.birthday}"></span>
+            <span th:text="'BirthTime: '+${client.birthtime}"></span>
+            <span th:text="'Note: '+${client.message}"></span>
+            <button th:onclick="'showPayments('+${client.id}+')'" class="show-payment-button" type="button">View Payments</button>
+            <button th:onclick="'deleteClient('+${client.id}+')'" class="delete-Client-button" type="button">Delete Client</button>
+          </div>
+
+          <div th:id="'payments-'+${client.id}" class="payments">
+            <button th:onclick="'addPaymentForm('+${client.id}+')'" class="delete-Client-button">Add A Payment</button>
+            <div th:if="${client.payments.isEmpty()}">
+              <span>No Payments</span>
+            </div>
+            <div class="payment" th:each="payment:${client.payments}">
+              <span  th:text="'Amount: Rs '+${payment.amount}"></span>
+              <span th:text="'Date of Payment: '+${payment.paymentDate}"></span>
+              <span th:text="'Payment-Type: '+${payment.paymentType}"></span>
+              <span th:text="'transactionId: '+${payment.transactionId}"></span>
+              <span th:text="'Reason: '+${payment.reasonOfPayment}"></span>
+              <button th:onclick="'deletePayment('+${payment.PId}+')'" class="delete-Client-button">Remove Payment</button>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="addclientForm" class="addclientForm" >
+      <h1 style="color: black">Client/payments</h1>
+      <form class="add=clientForm" id="add-ClientForm" onsubmit="return addClient(event)">
+        <label for="name" style="display: block">(*) Client Name , Phone , Birthday is Required : use(11/11/1111) for dummy birthday</label>
+        <input  type="text" name="name" id="name" placeholder="Client Name.." required>
+
+        <label for="phone">Phone: </label>
+        <input type="number" name="phone" id="phone" placeholder="Phone/WhatsappNumber.." required>
+
+        <label for="email">Email: </label>
+        <input type="email" name="email" id="email" placeholder="Email..">
+
+        <label for="message"></label>
+        <input id="message" name="message" type="text" placeholder="Add Note..">
+
+        <label for="birthday" style="display: block" >BirthDetails:(BirthTIme Optional)</label>
+        <input id="birthday" type="date"  name="birthday" placeholder="Birthday..">
+
+        <label for="birthtime">BirthTime: </label>
+        <input id="birthtime" name="birthtime" type="time" placeholder="BirthTime..">
+
+
+        <label for="transactionId" style="display: block">Payment Details:(optional)</label>
+        <input id="transactionId" name="transactionId"  placeholder="transactionId/UpiId.." type="text" >
+
+        <label for="paymentType">Payment Type</label>
+        <input id="paymentType" name="paymentType" type="text" placeholder="Payment Type.." >
+
+        <label for="amount">Amount: </label>
+        <input id="amount" name="amount" type="text" placeholder="Rupees" >
+
+        <label for="paymentDate" style="display: block">Payment Date: </label>
+        <input id="paymentDate" name="paymentDate" type="date" placeholder="Date" >
+
+        <label for="reasonOfPayment">Reason of Payment</label>
+        <input id="reasonOfPayment" name="reasonOfPayment" type="text" placeholder="Reason Of Payment.." >
+
+        <button type="submit" id="add-client-button">Add</button>
+      </form>
+    </div>
+  </div>
+
+
+
+
+
+</div>
+
+
+
+
+
+<div class="reading-panel" id="reading-panel">
+
+
+  <header class="reading-header" id=" reading-header">
+    <nav class="reading-panel-navbar" id="reading-panel-navbar">
+      <div class="reading-content" id="reading-content">
+
+        <div id="addreadingForm-button" class="readingForm-button">
+          <a onclick=toggleForm('addreadingForm')>Add Readings</a>
+        </div>
+
+        <div id="display-button" class="readingForm-button">
+          <a onclick=toggleForm('readings')>Display Reading</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="reading-display-panel">
+    <div class="reading-display" id="reading-display">
+
+      <div class="readings" id="readings">
+
+        <div th:if="${readings.isEmpty()}">
+          <span>No Readings Yet</span>
+        </div>
+        <div th:each="reading:${readings}" th:id="${reading.id}" class="reading">
+          <div class="about">
+            <span th:text="${reading.id}" >id</span>
+            <span th:text="${reading.sign}">sign</span>
+            <span th:text="${reading.general.substring(0.3)}">reading sumary</span>
+            <span th:text="${reading.date}">date</span>
+            <button th:onclick="'deleteReading(' + ${reading.id} + ')'" type="button">Delete</button>
+            <button th:onclick="'expandReading(' + ${reading.id} + ')'" type="button">Expand</button>
+          </div>
+          <span th:id="'fullreading-'+${reading.id}" style="display: none" th:text="${reading.general}">full reading</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="addreadingForm" id="addreadingForm">
+      <h1 style="color: black">Add Reading</h1>
+      <form id="add-ReadingForm" onsubmit="return addReading(event)">
+        <!-- Dropdown for Horoscope Sign -->
+        <label for="sign">Horoscope Sign:</label>
+        <select id="sign" name="sign" required>
+          <option value="aries" selected>Aries</option>
+          <option value="taurus">Taurus</option>
+          <option value="gemini">Gemini</option>
+          <option value="cancer">Cancer</option>
+          <option value="leo">Leo</option>
+          <option value="virgo">Virgo</option>
+          <option value="libra">Libra</option>
+          <option value="scorpio">Scorpio</option>
+          <option value="sagittarius">Sagittarius</option>
+          <option value="capricorn">Capricorn</option>
+          <option value="aquarius">Aquarius</option>
+          <option value="pisces">Pisces</option>
+        </select>
+        <label for="flag">flag</label>
+        <select id="flag" name="flag">
+          <option value="monthly" selected>Monthly</option>
+          <option value="weekly">Weekly</option>
+          <option value="daily">Daily</option>
+          <option value="yearly">Yearly</option>
+        </select>
+
+        <!-- Text Area for Reading -->
+        <div class="text-area">
+          <label for="general">Horoscope Reading:</label>
+          <textarea id="general" name="reading" rows="4" cols="50" placeholder="Enter the general reading..." required></textarea>
+
+          <label for="career">Horoscope Reading:</label>
+          <textarea id="career" name="reading" rows="4" cols="50" placeholder="Enter the career reading..." required></textarea>
+
+          <label for="love">Horoscope Reading:</label>
+          <textarea id="love" name="reading" rows="4" cols="50" placeholder="Enter the love reading..." required></textarea>
+
+          <label for="finance">Horoscope Reading:</label>
+          <textarea id="finance" name="reading" rows="4" cols="50" placeholder="Enter the finance reading..." required></textarea>
+        </div>
+
+
+
+        <!-- Submit Button -->
+        <button type="submit" id="add-reading-button">Add Reading</button>
+      </form>
+    </div>
+
+
+  </div>
+  </div>
+
+
+
+
+
+
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>

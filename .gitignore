@@ -1,0 +1,40 @@
+HELP.md
+target/
+.mvn
+README.txt
+Agreement.txt
+!.mvn/wrapper/maven-wrapper.jar
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### Spring Boot ###
+**/src/main/resources/application.properties
+**/src/main/resources/application.yml
+**/src/main/resources/secrets.properties
+**/src/main/resources/.env
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/

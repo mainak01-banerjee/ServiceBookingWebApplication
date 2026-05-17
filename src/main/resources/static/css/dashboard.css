@@ -1,0 +1,653 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color:white;
+    display: flex;
+    align-items: flex-start;
+    gap:5px;
+}
+.header {
+    height: 100vh;
+    width: 35%;
+    background: linear-gradient(45deg, white , black);
+    padding: 10px;
+    transition:0.5s ease;
+    border: 3px solid #320132;
+}
+.header.active{
+    width: 70%;
+    position: fixed;
+    overflow: hidden;
+    transition: 0.5s;
+}
+.navbar{
+    top: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+.username .active{
+    display: flex;
+}
+.password .active{
+    display: flex;
+}
+.content{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+.navbar a{
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: Calibri, sans-serif;
+    text-decoration: none;
+}
+.hamburger{
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 40px;
+    cursor: pointer;
+}
+.hamburger .list {
+    width: 30px;
+    height: 3px;
+    background-color: #ffffff;
+    opacity: 0.5;
+    margin: 4px 0;
+}
+.close{
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    z-index: 1001;
+}
+.close i{
+    font-size: 30px;
+}
+.close.active {
+    display: flex;
+}
+.hamburger.hide {
+    display: none;
+}
+.content.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap:30px;
+    backdrop-filter: blur(10px);
+    width: 100%;
+    height: 100%;
+
+}
+.panel-button{
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 40px;
+    border: white solid 1px;
+    border-radius: 5px;
+    background-color: #0073e6;
+    transition: background-color 5ms ease-in-out;
+    cursor: pointer;
+
+}
+.AI-panel-button{
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:10px;
+    width: 100%;
+    height: 40px;
+    border: white solid 1px;
+    border-radius: 5px;
+    background-color: Red;
+    transition: background-color 5ms ease-in-out;
+    cursor: pointer;
+}
+.AI-panel-button:hover{
+    background-color: white;
+}
+.panel-button:hover{
+    background-color: white;
+}
+.AI-panel-button button{
+    all: unset;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    background-color: inherit;
+    text-transform: uppercase;
+    font-weight: bold;
+    width: 100%;
+    border-radius: 5px;
+
+}
+.panel-button button {
+    all: unset;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    background-color: inherit;
+    text-transform: uppercase;
+    font-weight: bold;
+    width: 90%;
+    height: 40px;
+    border-radius: 5px;
+}
+
+.AI-panel-button button:hover{
+    background-color: white;
+}
+.panel-button button:hover {
+    background-color: white /* Underline on hover for subtle effect */
+}
+.nav-link{
+    text-decoration: none;
+}
+.spinner-message{
+    width: 100%;
+    height: 100vh;
+  padding: 10px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: #84fab0;
+}
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #555;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    margin-right: 5px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+
+.client-panel{
+    display:none;
+    width: 100%;
+    flex-direction: column;
+    height: 100vh;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    overflow-x: scroll;
+}
+
+.reading-panel{
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    height: 100vh;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    overflow-x: scroll;
+}
+.reading-header{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height:75px;
+    background: linear-gradient(90deg,#4568dc , #b06ab3);
+    padding: 5px;
+}
+.client-header{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height:75px;
+    background: linear-gradient(90deg,#4568dc , #b06ab3);
+    padding: 5px;
+}
+.reading-panel-navbar{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 70px;
+}
+.client-panel-navbar{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 70px;
+}
+.reading-content{
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly !important;
+    align-items: center;
+}
+.client-content{
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly !important;
+    align-items: center;
+
+}
+.readingForm-button{
+    margin-top: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 300px;
+    height:40px;
+    border: white solid 1px;
+    border-radius: 5px;
+    background-color: #0073e6;
+    transition: background-color 5ms ease-in-out;
+    cursor: pointer;
+
+}
+.readingForm-button a{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+.readingForm-button:hover{
+    background-color: white;
+}
+.reading-display-panel{
+    display: flex;
+    width: inherit;
+    justify-content: space-around;
+    height: 100vh;
+
+}
+.client-display-panel{
+    display: flex;
+    width: inherit;
+    justify-content: space-around;
+    height: 100vh;
+}
+
+.reading-display{
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    background: linear-gradient(90deg,#4568dc , #b06ab3);
+    padding: 10px;
+}
+.client-display{
+    width: 100%;
+    min-height: 100%;
+    height: max-content;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    background: linear-gradient(90deg,#4568dc , #b06ab3);
+    padding: 10px;
+}
+.addreadingForm{
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    background: linear-gradient(90deg,#4568dc , #b06ab3);
+    padding:15px;
+    overflow: hidden;
+    overflow-y: auto;
+    max-height: 90vh;
+}
+.addclientForm{
+    width: 100%;
+    height: max-content;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 15px;
+    background: linear-gradient(90deg,#4568dc , #b06ab3);
+    padding:15px;
+}
+.addreadingForm form{
+    width: 100%;
+    height: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+
+}
+.addclientForm form{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 20px;
+}
+.addclientForm form input{
+    width: 80%;
+    height: 30px;
+    padding: 5px;
+    outline: none;
+    border-radius: 5px;
+}
+.addclientForm form label{
+    display: none;
+}
+.addclientForm form button{
+    width: 100px;
+    height: 45px;
+    background-color: #0073e6;
+    box-shadow: 0 18px 5px rgba(0,0,0,0.2);
+    transition:  5ms ease-in-out;
+    border-radius: 10px;
+}
+.add-paymentForm{
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+.add-paymentForm label{
+    display: none;
+}
+.add-paymentForm input{
+    width: 80%;
+    height: 30px;
+    padding: 5px;
+    outline: none;
+    border-radius: 5px;
+
+}
+#clientname{
+    outline: none;
+    border: none;
+    padding: 10px;
+    width:80%;
+    height: 30px;
+    background: transparent;
+    font-family: cursive;
+    font-size: 1rem;
+}
+#clientphone{
+    outline: none;
+    border: none;
+    padding: 10px;
+    width:80%;
+    height: 30px;
+    background: transparent;
+    font-family: cursive;
+    font-size: 1rem;
+}
+.add-paymentForm button{
+    width: 100px;
+    height: 45px;
+    background-color: #0073e6;
+    box-shadow: 0 18px 5px rgba(0,0,0,0.2);
+    transition:  5ms ease-in-out;
+    border-radius: 10px;
+
+}
+
+.addreadingForm form label{
+    display: none;
+}
+.client-search-bar{
+    display: none;
+    justify-content: flex-end;
+    background: linear-gradient(90deg,#4568dc , #b06ab3);
+    padding: 10px;
+    width: 100%;
+}
+.search-input{
+    width: 50%;
+    height: 40px;
+    padding: 10px;
+    outline: none;
+}
+.addreadingForm select{
+    width:100px;
+    height: 25px;
+    background-color: transparent;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+.addreadingForm form textarea{
+    width: 100%;
+    max-width: 100%;
+
+    border:none;
+    outline: none;
+    padding: 15px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+.addreadingForm form button{
+    width: 100px;
+    height: 45px;
+    background-color: #0073e6;
+    box-shadow: 0 18px 5px rgba(0,0,0,0.2);
+    transition:  5ms ease-in-out;
+    border-radius: 10px;
+}
+.addreadingForm form button:hover{
+    background-color: white;
+}
+.readings{
+    width: 100%;
+    height:100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+
+}
+.clients{
+    width: 100%;
+    height:100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    border: 2px solid white;
+    border-radius: 15px;
+
+}
+.readings .reading{
+    width: 100%;
+    height:max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 10px;
+    border: 2px solid white;
+    border-radius: 15px;
+    box-shadow: 0 18px 5px rgba(0,0,0,0.2);
+}
+.clients .client{
+    width: 100%;
+    height:max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 10px;
+    border: 2px solid white;
+    border-radius: 15px;
+    box-shadow: 0 18px 5px rgba(0,0,0,0.2);
+}
+.clients .client .show-payment-button{
+    height: 100%;
+    width: 50%;
+    font-size: 1rem;
+    font-family: cursive;
+    padding: 5px;
+    border-radius: 5px;
+    background-color: #0073e6;
+    cursor: pointer;
+}
+.clients .client .delete-Client-button{
+    height: 100%;
+    width: 50%;
+    font-size: 1rem;
+    font-family: cursive;
+    padding: 5px;
+    border-radius: 5px;
+    background-color: #0073e6;
+    cursor: pointer;
+}
+.about{
+    width: 100%;
+    height: max-content;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.about-client{
+    width: 100%;
+    height: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    border: 1px solid white;
+    border-radius: 10px;
+    padding: 5px;
+    gap: 3px;
+}
+.payments{
+    width: 100%;
+    height: max-content;
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+}
+.text-area{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.payment{
+    width: 100%;
+    height: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    border: 1px solid white;
+    border-radius: 10px;
+    padding: 5px;
+}
+.about button{
+    width: 70px;
+    height: 25px;
+    border-radius: 5px;
+    background-color: #b06ab3;
+    box-shadow: 0 18px 5px rgba(0,0,0,0.2);
+}
+.footer{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-self: flex-end;
+}
+.footer.active{
+    display: flex;
+}
+
+
+@media Screen and (max-width: 700px) {
+    .header {
+        width: 30%;
+    }
+}
+
+@media  Screen and (max-width: 650px) {
+    .header{
+        width:50px;
+        border: 1px solid rebeccapurple;
+        position: fixed;
+        overflow: hidden;
+    }
+    .navbar{
+        margin-top: 10px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+    .content {
+        display: none;
+    }
+    .hamburger{
+        display:flex;
+
+    }
+    .client-panel{
+        flex-direction: column;
+        margin-left: 15%;
+    }
+    .reading-panel{
+        flex-direction: column;
+        margin-left: 15%;
+    }
+    .footer{
+        display: none;
+    }
+
+
+}

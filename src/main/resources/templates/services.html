@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Astro Satyaki offers accurate birth chart predictions,property vastu consultation, palmistry readings,fast remedies,kundali match making,Vedic jyotish analysis,numerology and more. Explore our services to discover your future today.">
+  <meta name="keywords" content="servvices provided by astrosatyaki,Astro Satyaki services know more,more about astro satyaki, who is astro satyaki?,astro satyaki,what is astro satyaki?">
+  <link rel="canonical" href="https://www.astrosatyaki.com/service">
+  <title>Astro Satyaki | Best Astrologer In India | Services</title>
+  <link rel="stylesheet" th:href="@{/css/services.css}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script type="text/javascript" th:src="@{/js/googletrans.js}" ></script>
+
+  <script type="text/javascript"
+          src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+  </script>
+</head>
+<body>
+<header>
+  <div id="google_translate_element"></div>
+
+  <div class="social-icons">
+    <a href="https://www.google.com/maps/place/Astro+Satyaki/@22.2025568,88.443292,17z/data=!3m1!4b1!4m6!3m5!1s0x3a02410c0000006d:0x285115cf566b792e!8m2!3d22.2025568!4d88.443292!16s%2Fg%2F11c5blhv3x?entry=ttu&g_ep=EgoyMDI0MTIxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="social-link" aria-label="Google-Maps"
+       title="Maps" >
+      <i class="fas fa-map"></i>
+      <span class="sr-only">Maps</span>
+    </a>
+    <a href="https://www.instagram.com/astro_satyaki/" target="_blank" class="social-link" aria-label="Visit my Instagram profile"
+       title="Instagram">
+      <i class="fab fa-instagram"></i>
+      <span class="sr-only">Instagram</span>
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=100063801829416" target="_blank" class="social-link"  aria-label="Visit my Facebook profile"
+       title="Facebook">
+      <i class="fab fa-facebook"></i>
+      <span class="sr-only">Facebook</span>
+    </a>
+    <a href="https://www.youtube.com/@astrosatyaki" target="_blank" class="social-link"  aria-label="Visit my Youtube Chanel"
+       title="Youtube">
+      <i class="fab fa-youtube"></i>
+      <span class="sr-only">Youtube</span>
+    </a>
+  </div>
+</header>
+
+<div class="navbar">
+  <div class="logo">
+    <img th:src="@{css/images/logo.svg}" alt="astrosatyaki-logo">
+  </div>
+  <div class="content">
+    <a th:href="@{/}" aria-label="Go to Home page">Home</a>
+    <a th:href="@{/kundali}" aria-label="Get your Personalised BirthChart">BirthChart</a>
+    <a th:href="@{/horoscope}" aria-label="Read your daily,weekly,monthly,yearly horoscopes">Horoscopes</a>
+    <a th:href="@{/about}" aria-label="Explore our Astrology Services">About</a>
+  </div>
+
+  <div class="hamburger" id="hamburger" onclick="toggle()">
+    <div class="list"></div>
+    <div class="list"></div>
+    <div class="list"></div>
+  </div>
+
+  <div class="close" onclick="toggle()">
+    <i class="fa-solid fa-xmark"></i>
+  </div>
+</div>
+
+
+<!-- Modal overlay -->
+<div id="modalOverlay" class="modal-overlay"></div>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+  <div class="modal-header">
+    <h3>Checkout</h3>
+    <button id="closeModal" class="close-button"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <form id="popup-Form" action="/submit-form" method="POST">
+    <input type="text" id="name" name="name" placeholder="Full Name*" required>
+    <input type="email" id="email" name="email" placeholder="Email Address*" required>
+    <input type="tel" id="phone" name="phone" placeholder="Phone Number*" required>
+    <input type="date" id="birthday" name="birthday" required>
+
+    <div class="check">
+      <input style="width: 100px;" type="checkbox" id="terms" name="terms" required>
+      <label for="terms">I agree to the <a href="/terms-and-conditions" target="_blank">Terms & Conditions</a></label>
+    </div>
+
+    <div class="check">
+      <input style="width: 100px;" type="checkbox" id="refund" name="refund" required>
+      <label for="refund">I agree to the <a href="/refund-policy" target="_blank">Refund Policy</a></label>
+    </div>
+
+    <button type="submit" class="pay-btn">Pay With RazorPay</button>
+  </form>
+</div>
+
+
+
+<div class="hero" id="hero">
+  <div class="container">
+    <h1>Our Services</h1>
+
+
+    <div class="services">
+      <div class="service">
+        <div class="zodiac-icon">
+          <img th:src="@{/css/images/ServicesSVG/laptop.svg}" alt="Online Consultation Icon">
+        </div>
+        <h3>Online Consultation</h3>
+        <p>Connect with astrosatyaki from the comfort of your home.</p>
+        <p>@₹309/- Only</p>
+        <button onclick="createOrder(0)" class="cta-button">Book Now</button>
+      </div>
+      <div class="service">
+        <div class="zodiac-icon">
+          <img th:src="@{/css/images/ServicesSVG/tarot.svg}" alt="Tarot Reading Icon">
+        </div>
+        <h3>Tarot Reading</h3>
+        <p>Gain clarity and insight into your life's questions through intuitive Tarot guidance.</p>
+        <p class="price">@₹318/- Only</p>
+        <button onclick="createOrder(1)" class="cta-button">Book Now</button>
+      </div>
+      <div class="service">
+        <div class="zodiac-icon">
+          <img th:src="@{/css/images/ServicesSVG/report.png}" alt="Tarot Reading Icon">
+        </div>
+        <h3>Palm Reading</h3>
+        <p>Discover what the lines of your palm reveal about your personality, destiny, and future events through ancient palmistry.</p>
+
+        <p class="price">@₹507/- Only</p>
+        <button onclick="createOrder(2)" class="cta-button">Book Now</button>
+      </div>
+      <div class="service">
+        <div class="zodiac-icon">
+          <img th:src="@{/css/images/ServicesSVG/report.png}" alt="Tarot Reading Icon">
+        </div>
+        <h3>Numerology Consultation</h3>
+        <p>Discover what the numbers say about your destiny and future</p>
+
+        <p class="price">@₹507/- Only</p>
+        <button onclick="createOrder(3)" class="cta-button">Book Now</button>
+      </div>
+      <div class="service">
+        <div class="zodiac-icon">
+          <img th:src="@{/css/images/ServicesSVG/Kundali.png}" alt="Tarot Reading Icon">
+        </div>
+        <h3>Ofline Consultation</h3>
+        <p>Visit us in person for a one-on-one session and experience direct, face-to-face astrological guidance.</p>
+        <p class="price">@₹651/- Only</p>
+        <button onclick="createOrder(4)" class="cta-button">Book Now</button>
+      </div>
+      <div class="service">
+        <div class="zodiac-icon">
+          <img th:src="@{/css/images/ServicesSVG/Kundali.png}" alt="Tarot Reading Icon">
+        </div>
+        <h3>Marriage Matching</h3>
+        <p>Get detailed horoscope compatibility analysis to ensure harmony and alignment in your marital journey.</p>
+
+        <p class="price">@₹705/- Only</p>
+        <button onclick="createOrder(5)" class="cta-button">Book Now</button>
+      </div>
+      <div class="service">
+        <div class="zodiac-icon">
+          <img th:src="@{/css/images/ServicesSVG/report.png}" alt="Tarot Reading Icon">
+        </div>
+        <h3>Janma Patrika</h3>
+        <p>Receive your detailed birth chart based on Vedic astrology analysis  and prediction with fast remedies.</p>
+        <p class="price">@₹1200/- Only</p>
+        <button onclick="createOrder(6)" class="cta-button">Book Now</button>
+      </div>
+      <div class="service">
+        <div class="zodiac-icon">
+          <img th:src="@{/css/images/ServicesSVG/Kundali.png}" alt="Tarot Reading Icon">
+        </div>
+        <h3>Vastu Visit</h3>
+        <p>Get an expert Vastu consultation at your home or workplace to harmonize energy flow and bring prosperity.</p>
+
+        <p class="price">@₹2100/- Only</p>
+        <button onclick="createOrder(7)" class="cta-button">Book Now</button>
+      </div>
+      <div class="service">
+        <div class="zodiac-icon">
+          <img th:src="@{/css/images/ServicesSVG/report.png}" alt="Tarot Reading Icon">
+        </div>
+        <h3>Special Premium Kusthi</h3>
+        <p>Get a detailed kushthi report with planetary insights, dasha predictions, and powerful remedies.</p>
+        <p class="price">@₹3505/- Only</p>
+        <button onclick="createOrder(8)" class="cta-button">Book Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="section-2">
+  <h1 class="scroll-animate">Our Reviews </h1>
+  <div class="slider-container">
+    <button id="prev" class="nav-button">&#10094;</button>
+    <div class="section-3-inside" id="slider">
+      <div class="review-card" id="c-1">
+        <div class="review-content">
+          <h4>Susmita Saha</h4>
+          <div class="rating">
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+          </div>
+          <p>One of the best astrologers. Down to earth person. Genuine. pin points problems and gives solutions which is easy to do.. His words are very reassuring & helps us..</p>
+        </div>
+      </div>
+      <div class="review-card" id="c-2">
+        <div class="review-content">
+          <h4>Anshu Sanpui</h4>
+          <div class="rating">
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+          </div>
+          <p>Astro Satyaki's predictions are highly accurate and have helped bring a positive direction to my life – Truly Grateful!</p>
+        </div>
+      </div>
+      <div class="review-card" id="c-3">
+        <div class="review-content">
+          <h4>Sayan Paul</h4>
+          <div class="rating">
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+          </div>
+          <p>It was a great conversation with Satyaki sir. He is a really good astrologer and also polite man. He talked many things about me in very details. After that I know exactly who I am. He gave me guidelines. I am fully satisfied now and feeling very relaxation..5 stars is a too low for Satyaki sir. It should be 10 starts. Thank you sir for your patience.</p>
+        </div>
+      </div>
+      <div class="review-card" id="c-4">
+        <div class="review-content">
+          <h4>Đ pratt</h4>
+          <div class="rating">
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+          </div>
+          <p>Trust worthy & Professional.
+            His prediction has logic. I have visited him around 1 month ago. He prescribed me few stones, it works.. According to me, he has enough knowledge about the subject.</p>
+        </div>
+      </div>
+      <div class="review-card" id="c-5">
+        <div class="review-content">
+          <h4>Abhishek Gupta</h4>
+          <div class="rating">
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+          </div>
+          <p>A very simple way of making you understand your problems and the ways out of it.He does not recommend too many things like others and understands your concerns very nicely.Has a very honest,practical and positive approach towards his work and clients.Highly recommended.</p>
+        </div>
+      </div>
+      <div class="review-card" id="c-6">
+        <div class="review-content">
+          <h4>Joydip Chakraborty</h4>
+          <div class="rating">
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+          </div>
+          <p>Very good personality.accurate prediction and very honest.thank you.</p>
+        </div>
+      </div>
+      <div class="review-card" id="c-7">
+        <div class="review-content">
+          <h4>Sneha Debnath</h4>
+          <div class="rating">
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+          </div>
+          <p>So good and accurate. Charge also affordable compared to others. Mostly recommended. Must try.</p>
+        </div>
+      </div>
+      <div class="review-card" id="c-8">
+        <div class="review-content">
+          <h4>Debanjaly Majumder</h4>
+          <div class="rating">
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+          </div>
+          <p>I had an online appointment with him. It was really a good experience. Got a lot of positivity.</p>
+        </div>
+      </div>
+      <div class="review-card" id="c-9">
+        <div class="review-content">
+          <h4>Beauty Debnath</h4>
+          <div class="rating">
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+          </div>
+          <p>Very good experience. I'm satisfied. Thank you so much😊.</p>
+        </div>
+      </div>
+      <div class="review-card" id="c-10">
+        <div class="review-content">
+          <h4>Sayantan Mahapatra</h4>
+          <div class="rating">
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+            <i class="fas fa-star" style="color: gold;"></i>
+          </div>
+          <p>Very polite genuine astrologer. Have a great patience and knowledge. Gives you proper remedy.</p>
+        </div>
+      </div>
+    </div>
+    <button id="next" class="nav-button">&#10095;</button>
+  </div>
+</div>
+
+
+
+<a href="https://wa.me/9563192373?text=Hello%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20Know%20More."
+   target="_blank"
+   style="position: fixed;
+          bottom: 20px;
+          right: 20px;
+          background-color: #25D366;
+          color: white;
+          border-radius: 50%;
+          width: 60px;
+          height: 60px;
+          text-align: center;
+          font-size: 28px;
+          box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+          z-index: 1000;">
+  <i class="fab fa-whatsapp" style="line-height: 60px;"></i>
+</a>
+
+
+
+<section class="footer">
+  <div class="designed-by">
+    <i class="fa-regular fa-copyright"></i>
+    <p>All Rights Reserved | Made and Designed By MBStudioz</p>
+  </div>
+  <div class="links">
+    <div class="credits">
+      <span>Credit</span>
+      <a href="https://mbstudioz.in/" target="_blank">Visit MBStudioz</a>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/mb.studios__/" target="_blank" class="social-link" aria-label="Visit my Instagram profile"
+           title="Instagram" >
+          <i class="fab fa-instagram"></i>
+          <span class="sr-only">Instagram</span>
+        </a>
+        <a href="https://www.linkedin.com/in/mainak-banerjee-100/" target="_blank" class="social-link" aria-label="Visit my Instagram profile"
+           title="Instagram">
+          <i class="fab fa-linkedin"></i>
+          <span class="sr-only">Instagram</span>
+        </a>
+        <a href="https://www.youtube.com/@mbstudioz-kolkata" target="_blank" class="social-link"  aria-label="Visit my Facebook profile"
+           title="Youtube">
+          <i class="fab fa-youtube"></i>
+          <span class="sr-only">Youtube</span>
+        </a>
+      </div>
+    </div>
+    <div class="credits">
+      <span>Site links</span>
+      <a href="https://astrosatyaki.in/sitemap.xml" target="_blank">Site Map</a>
+      <a href="/terms-and-conditions" target="_blank">Terms & Conditions.</a>
+      <a href="/privacy-policy" target="_blank">Privacy Policy</a>
+      <a href="/refund-policy" target="_blank">Refund Policy</a>
+      <a href="/contact-us" target="_blank">Contact Us</a>
+      <a href="/shipping-policy" target="_blank">Shipping Policy</a>
+    </div>
+  </div>
+</section>
+
+<a href="https://wa.me/9547882055?text=Hello%2C%20I%20visited%20your%20website%20and%20would%20like%20a%20horoscope%20reading."
+   target="_blank"
+   style="position: fixed;
+          bottom: 20px;
+          right: 20px;
+          background-color: #25D366;
+          color: white;
+          border-radius: 50%;
+          width: 60px;
+          height: 60px;
+          text-align: center;
+          font-size: 28px;
+          box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+          z-index: 1000;">
+  <i class="fab fa-whatsapp" style="line-height: 60px;"></i>
+</a>
+
+<script th:src="@{/js/services.js}"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>DashBoard</title>
+    <link  rel="stylesheet" th:href="@{/css/newdashboard.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Federo&family=Syne+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body id="body">
+<div id="username" style="display: none" th:text="${username}"></div>
+<div id="password" style="display: none" th:text="${password}"></div>
+
+<div class="side-bar" id="side-bar">
+    <div class="logo">
+        <img th:src="@{/css/images/logo.svg}" alt="logo" aria-label="logo">
+    </div>
+    <div class="logo-2">
+        <img th:src="@{/favicon-32x32.png}" alt="logo" aria-label="logo">
+    </div>
+    <div class="options">
+        <button title="Dashboard" class="sidebar-button" onclick="getAnalytics()"  id="dashboard-panel-button"><i class="fas fa-desktop"></i><span class="options-desc">Dashboard</span></button>
+    </div>
+    <div class="options">
+        <button title="Horoscope Readings" class="sidebar-button" onclick="getReadingPanel()" id="readings-panel-button"><i class="fas fa-scroll"></i><span class="options-desc">Readings</span></button>
+    </div>
+    <div class="options">
+        <button title="Users" class="sidebar-button" onclick="getClients()" id="client-panel-button"><i class="fas fa-user"></i><span class="options-desc">User</span></button>
+    </div>
+
+    <div class="options">
+        <button title="Orders" class="sidebar-button" onclick="getOrders()" id="order-panel-button"><i class="fas fa-shopping-cart"></i><span class="options-desc">Orders</span></button>
+    </div>
+
+    <div class="options">
+        <button title="Settings" class="sidebar-button" onclick="settings()" id="setting-panel-button"><i class="fas fa-gear"></i><span class="options-desc">Settings</span></button>
+    </div>
+
+</div>
+
+<div class="hor-bar" id="hor-bar">
+    <div class="logo">
+        <img th:src="@{/css/images/logo.svg}" alt="logo" aria-label="logo">
+    </div>
+    <div class="hor-bar-option">
+        <div class="option">
+            <button title="Toggle Sidebar" class="horbar-button" onclick="toggleSidebar()"  id="hamburger"><i class="fas fa-bars"></i></i></button>
+        </div>
+
+        <div class="option" id="full-screen-option">
+            <button title="FullScreen" class="horbar-button" onclick="toggleFullScreen()"  id="full-screen"><i class="fas fa-expand"></i></i></button>
+        </div>
+        <div class="option">
+            <button title="NightMode" class="horbar-button" onclick="toggleNightMode()"  id="night-mode"><i class="fas fa-moon"></i></button>
+        </div>
+        <div class="option">
+            <button id="theme-btn" class="horbar-button">
+                <i class="fas fa-palette"></i>
+            </button>
+
+        </div>
+
+        <div class="option">
+            <button id="notification-btn" class="horbar-button">
+                <i class="fas fa-bell"></i>
+
+                <span id="notification-count" class="notification-badge">0</span>
+            </button>
+        </div>
+    </div>
+
+</div>
+<div id="theme-dropdown" class="theme-dropdown">
+    <!-- Buttons will be populated by JS -->
+</div>
+<div id="notification-panel" class="notification-panel">
+    <div class="notification-header">
+        <span>Notifications</span>
+        <button onclick="clearNotifications()">Clear All</button>
+    </div>
+    <ul id="notification-list"></ul>
+</div>
+
+    <div id="readings-panel" class="readings-panel">
+        <div class="utility-bar">
+            <button title="refresh" class="horbar-button" onclick="getReadingPanel()"><i class="fas fa-sync-alt"></i></button>
+            <button title="AI Reading Generation" class="horbar-button" onclick="generateReadings()"><i class="fas fa-magic"></i></button>
+
+        </div>
+        <div class="reading-panel-inside" id="readings-panel-inside"></div>
+    </div>
+    <div id="dashboard-panel" class="dashboard-panel">
+        <div class="utility-bar">
+            <button title="refresh" class="horbar-button" onclick="getAnalytics()"><i class="fas fa-sync-alt"></i></button>
+        </div>
+        <div class="dashboard-panel-inside" id="dashboard-panel-inside"></div>
+    </div>
+    <div id="client-panel" class="client-panel">
+        <div class="utility-bar">
+            <button title="refresh" class="horbar-button" onclick="getClients()"><i class="fas fa-sync-alt"></i></button>
+            <input
+                    type="text"
+                    id="client-search"
+                    placeholder="Search clients..."
+                    onkeyup="searchClients()"
+                    class="search-bar"
+            />
+        </div>
+        <div class="client-panel-inside" id="client-panel-inside"></div>
+    </div>
+    <div id="order-panel" class="order-panel">
+        <div class="utility-bar">
+            <button title="refresh" class="horbar-button" onclick="getOrders()">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+            <input
+                    type="text"
+                    id="order-search"
+                    placeholder="Search orders..."
+                    onkeyup="searchOrders()"
+                    class="search-bar"
+            />
+        </div>
+        <div class="order-panel-inside" id="order-panel-inside"></div>
+    </div>
+    <div id="setting-panel" class="setting-panel">
+        <div class="setting-panel-inside" id="setting-panel-inside"></div>
+    </div>
+
+<div id="overlay">
+    <div class="spinner"></div>
+    <div id="generatingMessage" class="generating-message">Still Generating ...</div>
+</div>
+
+<script th:src="@{/js/newdashboard.js}"></script>
+</body>
+</html>

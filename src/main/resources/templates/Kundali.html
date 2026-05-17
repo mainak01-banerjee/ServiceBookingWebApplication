@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="Astro Satyaki,get your birthchart calculated for free,free birthchart calculator,free kundali calculator, free north indian birthchart calculator,free east indian birthchart calculator,free north indian janam kundali,free east indian janam kundali,free birth chart calculator software , free kundali software,free birth chart analysis,free kundali analysis,vedic kundali software, free astrology software,free vedic astrology software" />
+    <meta name="description" content="Get your birth chart calculated from our free birthchart calculator software and know more about yourself | astrosatyaki.in">
+    <meta property="og:title" content="Astro Satyaki - Get your Birth Chart Calculated Now!">
+    <meta property="og:description" content="Explore the best astrology services kundali analysis with Astro-Satyaki.The most In Demand Astrologer in kolkata,Westbengal,India.">
+    <link rel="canonical" href="https://astrostyaki.in/kundali">
+    <title>Birth Chart Calculator | Kundali Calculator | Vedic Astrology Kundali Calculator</title>
+    <meta property="og:image" th:content="@{/css/images/logo1.png}">
+    <link rel="stylesheet" th:href="@{/css/Kundali.css}" th:preload="@{/css/Kundali.css}">
+    <link rel="stylesheet" th:href="@{/css/startparalaxeffect.css}" th:preload="@{/css/Kundali.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+        function toggle() {
+            const menu = document.getElementById("content");
+            const closeBtn = document.querySelector(".close");
+            const hamburger = document.getElementById("hamburger");
+
+
+            menu.classList.toggle('active');
+            closeBtn.classList.toggle('active');
+            hamburger.classList.toggle('hide');
+        }
+    </script>
+    <script type="text/javascript" th:src="@{/js/googletrans.js}" ></script>
+
+    <script type="text/javascript"
+            src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+    </script>
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img th:src="@{css/images/logo.svg}" alt="astrosatyaki-logo">
+        </div>
+        <nav class="content" id="content" aria-label="Main navigation">
+            <a th:href="@{/}" aria-label="Go to Home page">Home</a>
+            <a th:href="@{/about}" aria-label="Learn more about me">About</a>
+            <a th:href="@{/horoscope}" aria-label="Read your daily,weekly,monthly,yearly horoscopes  ">Horoscopes</a>
+            <a th:href="@{/service}" aria-label="What Services We Provide">Services</a>
+
+            <div  id="google_translate_element"></div>
+
+            <div class="social-icons">
+                <a href="https://www.google.com/maps/place/Astro+Satyaki/@22.2025568,88.443292,17z/data=!3m1!4b1!4m6!3m5!1s0x3a02410c0000006d:0x285115cf566b792e!8m2!3d22.2025568!4d88.443292!16s%2Fg%2F11c5blhv3x?entry=ttu&g_ep=EgoyMDI0MTIxMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="social-link" aria-label="Google-Maps"
+                   title="Maps" >
+                    <i class="fas fa-map"></i>
+                    <span class="sr-only">Maps</span>
+                </a>
+                <a href="https://www.instagram.com/astro_satyaki/" target="_blank" class="social-link" aria-label="Visit my Instagram profile"
+                   title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span class="sr-only">Instagram</span>
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=100063801829416" target="_blank" class="social-link"  aria-label="Visit my Facebook profile"
+                   title="Facebook">
+                    <i class="fab fa-facebook"></i>
+                    <span class="sr-only">Facebook</span>
+                </a>
+                <a href="https://www.youtube.com/@astrosatyaki" target="_blank" class="social-link"  aria-label="Visit my Youtube Chanel"
+                   title="Youtube">
+                    <i class="fab fa-youtube"></i>
+                    <span class="sr-only">Youtube</span>
+                </a>
+            </div>
+        </nav>
+
+
+
+
+
+
+
+        <div class="hamburger" id="hamburger" onclick="toggle()">
+            <div class="list"></div>
+            <div class="list"></div>
+            <div class="list"></div>
+        </div>
+        <div class="close" onclick="toggle()">
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+
+    </nav>
+</header>
+
+
+<div class="background">
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+</div>
+
+
+<div class="hero" id="hero">
+    <form id="kundali-form" class="kundaliForm">
+        <h1 style="font-family: cursive">BirthChart/Kundali</h1>
+        <div class="logo-1">
+
+        </div>
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="tel" id="phone" placeholder="Phone" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="date" id="birthdate" required>
+        <input type="time" id="birthtime" required>
+
+        <div class="dropdown">
+            <input type="text" id="locationInput" placeholder="Birth Location" oninput="fetchLocationSuggestions(this.value)" required>
+            <div id="locationDropdown"></div>
+        </div>
+
+        <div class="check">
+            <input style="width: 100px;" type="checkbox" id="terms" name="terms" required>
+            <label for="terms">I agree to the <a href="/terms-and-conditions" target="_blank">Terms & Conditions</a></label>
+        </div>
+
+        <div class="check">
+            <input style="width: 100px;" type="checkbox" id="refund" name="refund" required>
+            <label for="refund">I agree to the <a href="/privacy-policy" target="_blank">Privacy Policy</a></label>
+        </div>
+
+        <input type="hidden" id="latitude">
+        <input type="hidden" id="longitude">
+
+        <button id="submitBtn" type="submit">Get Birth Chart</button>
+    </form>
+
+    <div id="loadingBar" style="display: none;">
+        <div class="progress-bar"></div>
+    </div>
+    <div class="kundali" id="kundali">
+
+        <h1 id="east-indian" class="east-indian">EastIndian Kundali</h1>
+        <h1 id="north-indian" class="north-indian">NorthIndian Kundali</h1>
+        <div id="east-svg-container" class="svg-container">
+        </div>
+        <div id="north-svg-container" class="north-svg-container">
+        </div>
+        <div class="planetdetails" id="planet-details">
+
+        </div>
+        <div class="kundali-header">
+            <button onclick="toggleKundali('north')" >North Indian Kundali</button>
+            <button onclick="toggleKundali('east')">East Indian Kundali</button>
+        </div>
+        <button onclick="back()"><i class="fas fa-arrow-left"></i></button>
+    </div>
+
+    <a href="https://wa.me/9563192373?text=Hello%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20know%20more."
+       target="_blank"
+       style="position: fixed;
+          bottom: 40px;
+          right: 20px;
+          background-color: #25D366;
+          color: white;
+          border-radius: 50%;
+          width: 60px;
+          height: 60px;
+          text-align: center;
+          font-size: 28px;
+          box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+          z-index: 1000;">
+        <i class="fab fa-whatsapp" style="line-height: 60px;"></i>
+    </a>
+
+
+</div>
+
+
+
+
+<section class="footer">
+    <div class="designed-by">
+        <i class="fa-regular fa-copyright"></i>
+        <p>All Rights Reserved | Made and Designed By MBStudioz</p>
+    </div>
+    <div class="links">
+        <div class="credits">
+            <span>Credit</span>
+            <a href="https://mbstudioz.in/" target="_blank">Visit MBStudioz</a>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/mb.studios__/" target="_blank" class="social-link" aria-label="Visit my Instagram profile"
+                   title="Instagram" >
+                    <i class="fab fa-instagram"></i>
+                    <span class="sr-only">Instagram</span>
+                </a>
+                <a href="https://www.linkedin.com/in/mainak-banerjee-100/" target="_blank" class="social-link" aria-label="Visit my Instagram profile"
+                   title="Instagram">
+                    <i class="fab fa-linkedin"></i>
+                    <span class="sr-only">LinkedIn</span>
+                </a>
+                <a href="https://www.youtube.com/@mbstudioz-kolkata" target="_blank" class="social-link"  aria-label="Visit my Facebook profile"
+                   title="Youtube">
+                    <i class="fab fa-youtube"></i>
+                    <span class="sr-only">Youtube</span>
+                </a>
+            </div>
+        </div>
+        <div class="credits">
+            <span>Site links</span>
+            <a href="https://astrosatyaki.in/sitemap.xml" target="_blank">Site Map</a>
+            <a href="/terms-and-conditions" target="_blank">Terms & Conditions.</a>
+            <a href="/privacy-policy" target="_blank">Privacy Policy</a>
+            <a href="/refund-policy" target="_blank">Refund Policy</a>
+            <a href="/contact-us" target="_blank">Contact Us</a>
+            <a href="/shipping-policy" target="_blank">Shipping Policy</a>
+        </div>
+    </div>
+</section>
+<script th:src="@{/js/Kundali.js}"></script>
+</body>
+
+</html>
